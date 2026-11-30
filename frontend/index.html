@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KavachCall - Your voice-first scam shield</title>
+  <meta name="description" content="KavachCall helps elderly smartphone users in India check suspicious calls and messages by voice, in English, Hindi, Hinglish, Tamil and Tanglish.">
+  <meta name="theme-color" content="#0F172A">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 4 8 14v16c0 15 10 26 24 30 14-4 24-15 24-30V14z' fill='%230F172A'/%3E%3Cpath d='m21 32 8 8 15-16' fill='none' stroke='%23C59B27' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#voiceInput">Skip to the speaking box</a>
+
+  <main class="app">
+    <!-- HERO -->
+    <header class="card hero">
+      <svg class="shield" viewBox="0 0 200 200" role="img" aria-label="KavachCall protective shield with sound waves">
+        <g class="rings" fill="none" stroke="#C59B27" stroke-width="3">
+          <circle class="ring r1" cx="100" cy="100" r="46"/>
+          <circle class="ring r2" cx="100" cy="100" r="46"/>
+          <circle class="ring r3" cx="100" cy="100" r="46"/>
+        </g>
+        <path d="M100 30 52 50v36c0 34 21 58 48 68 27-10 48-34 48-68V50z" fill="#0F172A" stroke="#C59B27" stroke-width="5" stroke-linejoin="round"/>
+        <g class="wave" stroke="#C59B27" stroke-width="7" stroke-linecap="round">
+          <line class="b b1" x1="78" y1="84" x2="78" y2="116"/>
+          <line class="b b2" x1="89" y1="70" x2="89" y2="130"/>
+          <line class="b b3" x1="100" y1="60" x2="100" y2="140"/>
+          <line class="b b4" x1="111" y1="70" x2="111" y2="130"/>
+          <line class="b b5" x1="122" y1="84" x2="122" y2="116"/>
+        </g>
+      </svg>
+      <div class="hero-text">
+        <h1>KavachCall</h1>
+        <p class="tagline">Speak. We check. You stay safe.</p>
+        <ul class="langs" aria-label="Languages understood">
+          <li>English</li><li>हिन्दी</li><li>Hinglish</li><li>தமிழ்</li><li>Tanglish</li>
+        </ul>
+      </div>
+    </header>
+
+    <!-- PROGRESS -->
+    <ol class="steps" id="steps" aria-label="Progress">
+      <li class="active" data-step="1" aria-current="step"><span class="num">1</span><span>Speak Naturally</span></li>
+      <li data-step="2"><span class="num">2</span><span>AI Pattern Scan</span></li>
+      <li data-step="3"><span class="num">3</span><span>Calm Guidance</span></li>
+    </ol>
+
+    <!-- SPEAK -->
+    <section class="card" aria-labelledby="speakTitle">
+      <h2 id="speakTitle">Tell me what happened</h2>
+      <p class="lead">Tap the big button and speak, or hold your <strong>Wispr Flow</strong> key and talk into the box. You can also type.</p>
+
+      <div class="mic-wrap">
+        <button type="button" id="micBtn" class="mic" aria-pressed="false">
+          <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="17" y="4" width="14" height="25" rx="7" fill="currentColor"/><path d="M9 22a15 15 0 0 0 30 0M24 37v7M16 44h16" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></svg>
+          <span id="micLabel">TAP AND SPEAK</span>
+        </button>
+      </div>
+      <p id="micStatus" class="status" role="status" aria-live="polite"></p>
+
+      <label for="voiceInput" class="field-label">What the caller or message said</label>
+      <textarea id="voiceInput" autofocus rows="5" spellcheck="false" autocomplete="off"
+        placeholder="Example: Someone says they are from the police and wants me to send money."></textarea>
+
+      <div class="countdown" id="countdown" hidden>
+        <div class="bar" aria-hidden="true"><span id="countdownFill"></span></div>
+        <p id="countdownText">Checking soon...</p>
+      </div>
+
+      <div class="row">
+        <button type="button" id="analyseBtn" class="btn primary">Analyse now</button>
+        <button type="button" id="clearBtn" class="btn ghost">Clear</button>
+      </div>
+
+      <label for="dictLang" class="field-label">Language for the big button</label>
+      <select id="dictLang">
+        <option value="en-IN">English (India)</option>
+        <option value="hi-IN">हिन्दी (Hindi)</option>
+        <option value="ta-IN">தமிழ் (Tamil)</option>
+      </select>
+
+      <p class="hint">Voice commands: <button type="button" class="chip" data-cmd="Alert my family">Alert my family</button>
+        <button type="button" class="chip" data-cmd="Call my son">Call my son</button>
+        <button type="button" class="chip" data-cmd="Notify my daughter">Notify my daughter</button></p>
+    </section>
+
+    <!-- EMERGENCY -->
+    <section class="card emergency" aria-label="Emergency family help">
+      <button type="button" id="emergencyBtn" class="btn danger big">Alert my family</button>
+      <p class="small-note">Sends a <strong>simulated</strong> alert in this prototype. No real message leaves your phone.</p>
+    </section>
+
+    <!-- DEMOS -->
+    <section class="card" aria-labelledby="demoTitle">
+      <h2 id="demoTitle">Try an example</h2>
+      <p class="lead">Tap one to fill the box and run the check.</p>
+      <div class="demo-grid" id="demoGrid">
+        <button type="button" class="btn demo" data-scenario="digital_arrest"><b>A</b> Digital Arrest Scam</button>
+        <button type="button" class="btn demo" data-scenario="upi_otp"><b>B</b> UPI / OTP Fraud</button>
+        <button type="button" class="btn demo" data-scenario="electricity"><b>C</b> Electricity Bill Threat</button>
+        <button type="button" class="btn demo" data-scenario="family_emergency"><b>D</b> Fake Family Emergency</button>
+      </div>
+    </section>
+
+    <!-- RESULT -->
+    <section id="resultCard" class="card result" hidden aria-labelledby="resultHeadline">
+      <div id="scanning" class="scanning" hidden role="status"><span class="spinner" aria-hidden="true"></span> Scanning for scam patterns...</div>
+      <div id="resultBody" hidden>
+        <div id="banner" class="banner">
+          <svg id="bannerIcon" viewBox="0 0 64 64" aria-hidden="true"></svg>
+          <h2 id="resultHeadline" tabindex="-1"></h2>
+        </div>
+        <p class="scam-type"><span id="scamType"></span> <span class="conf">Pattern match strength <b id="confidence"></b></span></p>
+        <p id="explanation" class="explain"></p>
+
+        <h3>What to do now</h3>
+        <ol id="steps-list" class="todo"></ol>
+
+        <div id="signalsBox" hidden>
+          <h3>Why I think so</h3>
+          <ul id="signals" class="signals"></ul>
+        </div>
+
+        <div class="row">
+          <button type="button" id="resultFamilyBtn" class="btn danger">Alert my family</button>
+          <button type="button" id="speakAgainBtn" class="btn ghost">Hear this again</button>
+        </div>
+
+        <details class="understood"><summary>How I understood your words</summary>
+          <p>Language: <b id="detLang"></b></p><p id="normText" class="mono"></p></details>
+        <p id="disclaimer" class="small-note"></p>
+      </div>
+    </section>
+
+    <!-- SAFE WORD VERIFICATION -->
+    <section id="safeCard" class="card safe" hidden aria-labelledby="safeTitle">
+      <h2 id="safeTitle">Is it really your family?</h2>
+      <p>Ask the caller: <b>"What is our family safe word?"</b> Do <u>not</u> say the word yourself. Then type what they answered:</p>
+      <label for="safeCheck" class="field-label">The word the caller said</label>
+      <input id="safeCheck" type="password" autocomplete="off" autocapitalize="off" spellcheck="false">
+      <div class="row"><button type="button" id="safeCheckBtn" class="btn primary">Check the word</button></div>
+      <p id="safeResult" class="status" role="status" aria-live="polite"></p>
+      <p class="small-note">A safe word is an extra check, not proof. Scammers can overhear or guess. Always call back on the number you have saved.</p>
+    </section>
+
+    <!-- FAMILY RECEIPT -->
+    <section id="receiptCard" class="card receipt" hidden aria-labelledby="receiptTitle">
+      <h2 id="receiptTitle">Family alert prepared</h2>
+      <p class="sim-badge">SIMULATED ALERT - NOTHING WAS SENT</p>
+      <div class="bubble" id="receiptMsg"></div>
+      <dl class="receipt-meta">
+        <dt>To</dt><dd id="rcTo"></dd>
+        <dt>Channel</dt><dd id="rcChan"></dd>
+        <dt>Receipt</dt><dd id="rcId"></dd>
+        <dt>Time</dt><dd id="rcTime"></dd>
+      </dl>
+      <p id="rcNotice" class="small-note"></p>
+    </section>
+
+    <!-- SETTINGS -->
+    <section class="card" id="settings" aria-labelledby="setTitle">
+      <h2 id="setTitle">Family settings</h2>
+      <p class="lead">Saved only in this browser.</p>
+      <label for="userName" class="field-label">Your name (shown in alerts)</label>
+      <input id="userName" type="text" maxlength="40" autocomplete="off">
+      <label for="sonName" class="field-label">Son's name</label>
+      <input id="sonName" type="text" maxlength="40" autocomplete="off">
+      <label for="daughterName" class="field-label">Daughter's name</label>
+      <input id="daughterName" type="text" maxlength="40" autocomplete="off">
+      <label for="safeWord" class="field-label">Private family safe word</label>
+      <input id="safeWord" type="password" maxlength="40" autocomplete="new-password" autocapitalize="off" spellcheck="false" placeholder="Agree on this in person">
+      <div class="row"><button type="button" id="saveBtn" class="btn primary">Save settings</button></div>
+      <p id="saveStatus" class="status" role="status" aria-live="polite"></p>
+      <label class="toggle"><input type="checkbox" id="voiceToggle" checked> Speak warnings aloud</label>
+    </section>
+
+    <footer class="foot">
+      <p>KavachCall is guidance, not proof. In danger call <b>112</b>. To report cyber fraud call <b>1930</b> or visit cybercrime.gov.in.</p>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
